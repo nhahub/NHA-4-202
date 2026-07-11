@@ -541,15 +541,8 @@ node --check src/config/urls.js
 node --check src/utils/cookieOptions.js
 ```
 
-## Contributing
 
-Recommended workflow:
 
-1. Create a feature branch from the main branch.
-2. Keep changes scoped to one feature or fix.
-3. Run lint and build checks before opening a pull request.
-4. Update this README when setup, env vars, endpoints, or deployment behavior changes.
-5. Avoid committing real `.env` files or secrets.
 
 ## License
 
