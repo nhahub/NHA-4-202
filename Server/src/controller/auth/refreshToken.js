@@ -2,12 +2,7 @@ const jwt = require("jsonwebtoken");
 const User = require("../../model/userSchema");
 const dotenv = require("dotenv").config();
 const {generateTokens} = require("../../utils/generateTokens");
-
-const cookieOptions = {
-  httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
-  sameSite: "strict",
-};
+const cookieOptions = require("../../utils/cookieOptions");
 
 const refreshToken = async (req, res) => {
   try {
@@ -28,8 +23,7 @@ const refreshToken = async (req, res) => {
 
     const user = await User.findOne({
       _id: decode.id,
-      refreshToken: currentRefreshToken,
-     isDeleted: { $ne: true },
+      isDeleted: { $ne: true },
     });
 
     if (!user) {
@@ -53,7 +47,6 @@ const refreshToken = async (req, res) => {
     const updatedUser = await User.findOneAndUpdate(
       {
         _id: user._id,
-        refreshToken: currentRefreshToken,
         tokenVersion: user.tokenVersion,
         isDeleted: { $ne: true },
       },
@@ -63,14 +56,11 @@ const refreshToken = async (req, res) => {
 
     if (!updatedUser) {
        return res.status(409).json({ message: "Concurrent request, please try again." });
-    }
+     }
 
 
 
     const { accessToken, refreshToken:newRefreshToken } = generateTokens(updatedUser);
-
-    updatedUser.refreshToken = newRefreshToken;
-    await updatedUser.save({ validateBeforeSave: false });
 
     res.cookie("accessToken", accessToken, {
       ...cookieOptions,

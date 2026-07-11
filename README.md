@@ -4,9 +4,11 @@ Roomify is a full-stack furniture e-commerce platform built with React, Express,
 
 The project is organized as a production-style monorepo with separate frontend and backend applications.
 
-# Demo
-forntend:https://roomify-nu-henna.vercel.app/
-backend:https://roomifybackend-rho.vercel.app/
+# 🚀 Demo
+
+- **Frontend:** https://roomify-nu-henna.vercel.app/
+- **Backend API:** https://roomifybackend-rho.vercel.app
+
 ## Table of Contents
 
 - [Highlights](#highlights)
